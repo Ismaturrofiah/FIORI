@@ -522,7 +522,11 @@
                                     <Text text="{tableModel>PurReqnItemCurrency}" />
 
                                     <!-- 12. PurchaseOrder -->
-                                    <Text text="{= ${tableModel>PurchaseOrder} ? ${tableModel>PurchaseOrder} : '-' }" />
+                                    <Link
+                                        text="{= ${tableModel>PurchaseOrder} ? ${tableModel>PurchaseOrder} : '-' }"
+                                        enabled="{= !!${tableModel>PurchaseOrder} &amp;&amp; ${tableModel>PurchaseOrder} !== '-' }"
+                                        press=".onPressPO"
+                                        tooltip="{= ${tableModel>PurchaseOrder} ? ('Lihat daftar PO untuk PR ' + ${tableModel>PurchaseRequisition} + ' Item ' + ${tableModel>PurchaseRequisitionItem}) : '' }" />
 
                                     <!-- 13. POQuantity -->
                                     <Text text="{

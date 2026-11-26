@@ -1,0 +1,175 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+    <Dialog
+        id="poDialog"
+        title="Daftar Purchase Order (PO)"
+        icon="sap-icon://cart"
+        contentWidth="900px"
+        contentHeight="auto"
+        resizable="true"
+        draggable="true"
+        class="sapUiContentPadding">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <core:Icon src="sap-icon://cart" color="#0a6ed1" class="sapUiTinyMarginBegin" />
+                    <Title text="Daftar Purchase Order - PR {poModel>/prNumber} (Item {poModel>/prItem})" level="H4" />
+                </contentLeft>
+                <contentRight>
+                    <Button
+                        icon="sap-icon://decline"
+                        type="Transparent"
+                        tooltip="Tutup"
+                        press=".onClosePODialog" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <VBox class="sapUiNoContentPadding">
+                <!-- Info Header PR & Material Baris Terkait -->
+                <Panel expandable="false" class="sapUiNoContentPadding sapUiTinyMarginBottom">
+                    <headerToolbar>
+                        <OverflowToolbar height="2.5rem">
+                            <core:Icon src="sap-icon://request" color="#0a6ed1" />
+                            <Title text="Informasi Purchase Requisition Terkait" level="H5" />
+                            <ToolbarSpacer />
+                            <ObjectStatus
+                                text="{= ${poModel>/poCount} + ' Dokumen PO Ditemukan' }"
+                                state="{= ${poModel>/poCount} > 0 ? 'Success' : 'Warning' }" />
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <form:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        class="sapUiTinyMarginTopBottom">
+                        <form:content>
+                            <core:Title text="Dokumen Purchase Requisition" />
+                            <Label text="Nomor PR" />
+                            <Text text="{poModel>/prNumber}" />
+
+                            <Label text="Item PR" />
+                            <Text text="{poModel>/prItem}" />
+
+                            <Label text="Plant / Purchasing Group" />
+                            <Text text="{poModel>/plant} / {poModel>/purchasingGroup}" />
+
+                            <core:Title text="Informasi Material" />
+                            <Label text="Kode Material" />
+                            <Text text="{poModel>/material}" />
+
+                            <Label text="Deskripsi Material" />
+                            <Text text="{poModel>/materialText}" />
+                        </form:content>
+                    </form:SimpleForm>
+                </Panel>
+
+                <!-- Daftar Tabel PO -->
+                <Table
+                    id="poListTable"
+                    items="{poModel>/poList}"
+                    noDataText="Tidak ada dokumen Purchase Order untuk PR dan Line Item ini"
+                    class="sapUiTinyMarginTop">
+                    <headerToolbar>
+                        <OverflowToolbar height="2.5rem">
+                            <Title text="Daftar Dokumen PO ({poModel>/poCount})" level="H5" />
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <columns>
+                        <!-- 1. Nomor PO -->
+                        <Column width="150px">
+                            <Text text="Nomor PO" />
+                        </Column>
+                        <!-- 2. Kuantitas PO -->
+                        <Column width="110px" hAlign="End">
+                            <Text text="Kuantitas PO" />
+                        </Column>
+                        <!-- 3. Satuan -->
+                        <Column width="75px" hAlign="Center">
+                            <Text text="Satuan" />
+                        </Column>
+                        <!-- 4. Nilai Bersih PO -->
+                        <Column width="150px" hAlign="End">
+                            <Text text="Nilai Bersih PO" />
+                        </Column>
+                        <!-- 5. Dokumen GR -->
+                        <Column width="120px" hAlign="Center">
+                            <Text text="Dokumen GR" />
+                        </Column>
+                        <!-- 6. Dokumen IR -->
+                        <Column width="120px" hAlign="Center">
+                            <Text text="Dokumen IR" />
+                        </Column>
+                        <!-- 7. Status Pembayaran -->
+                        <Column width="140px" hAlign="Center">
+                            <Text text="Status Pembayaran" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <!-- 1. Nomor PO -->
+                                <ObjectIdentifier
+                                    title="{poModel>PurchaseOrder}"
+                                    text="{= ${poModel>PurchaseOrderAmount} ? ('Tagihan: ' + ${poModel>PurchaseOrderAmount} + ' ' + ${poModel>Currency}) : '' }" />
+
+                                <!-- 2. Kuantitas PO -->
+                                <Text text="{
+                                    path: 'poModel>POQuantity',
+                                    formatter: '.formatter.formatQuantity'
+                                }" />
+
+                                <!-- 3. Satuan -->
+                                <Text text="{poModel>POUnit}" />
+
+                                <!-- 4. Nilai Bersih PO -->
+                                <ObjectNumber
+                                    number="{
+                                        path: 'poModel>NetAmount',
+                                        formatter: '.formatter.formatCurrency'
+                                    }"
+                                    unit="{poModel>DocumentCurrency}"
+                                    state="{= Number(${poModel>NetAmount}) > 0 ? 'Success' : 'None' }" />
+
+                                <!-- 5. Dokumen GR -->
+                                <Text text="{= ${poModel>GRDocument} ? ${poModel>GRDocument} : '-' }" />
+
+                                <!-- 6. Dokumen IR -->
+                                <Text text="{= ${poModel>IRDocument} ? ${poModel>IRDocument} : '-' }" />
+
+                                <!-- 7. Status Pembayaran -->
+                                <ObjectStatus
+                                    text="{poModel>PaymentStatus}"
+                                    state="{
+                                        path: 'poModel>PaymentStatus',
+                                        formatter: '.formatter.statusState'
+                                    }"
+                                    icon="{
+                                        path: 'poModel>PaymentStatus',
+                                        formatter: '.formatter.statusIcon'
+                                    }" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+
+        <buttons>
+            <Button
+                text="Tutup"
+                icon="sap-icon://decline"
+                type="Emphasized"
+                press=".onClosePODialog" />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

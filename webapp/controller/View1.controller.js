@@ -34,6 +34,7 @@ sap.ui.define([
 
         onInit: function () {
             this._pViewSettingsDialog = null;
+            this._pPODialog = null;
             this._allRecords = [];
             this._filteredRecords = [];
             this._currentYear = new Date().getFullYear();
@@ -756,6 +757,84 @@ sap.ui.define([
                 oData.PurchaseRequisition,
                 oData.PurchaseRequisitionItem
             );
+        },
+
+        /**
+         * Opens PO List Modal Dialog for the selected PR and Line Item
+         */
+        onPressPO: function (oEvent) {
+            const oContext = this._getBindingContextFromEvent(oEvent);
+            if (!oContext || typeof oContext.getObject !== "function") {
+                MessageToast.show("Gagal membaca data baris.");
+                return;
+            }
+
+            const oRowData = oContext.getObject();
+            const sPR = String(oRowData.PurchaseRequisition || "").trim();
+            const sItem = String(oRowData.PurchaseRequisitionItem || "").trim();
+
+            if (!sPR) {
+                MessageToast.show("Nomor Purchase Requisition tidak ditemukan.");
+                return;
+            }
+
+            // Find all matching records for this PR and Line Item
+            let aRelatedPOs = (this._allRecords || []).filter(function (item) {
+                const prMatch = String(item.PurchaseRequisition || "").trim() === sPR ||
+                    String(item.PurchaseRequisition || "").trim().replace(/^0+/, "") === sPR.replace(/^0+/, "");
+                const posMatch = String(item.PurchaseRequisitionItem || "").trim() === sItem ||
+                    String(item.PurchaseRequisitionItem || "").trim().replace(/^0+/, "") === sItem.replace(/^0+/, "");
+                const hasPO = item.PurchaseOrder && String(item.PurchaseOrder).trim() !== "" && item.PurchaseOrder !== "-";
+                return prMatch && posMatch && hasPO;
+            });
+
+            // If not found in _allRecords but clicked row has PO, use clicked row
+            if (aRelatedPOs.length === 0 && oRowData.PurchaseOrder && oRowData.PurchaseOrder !== "-") {
+                aRelatedPOs = [oRowData];
+            }
+
+            let oPOModel = this.getView().getModel("poModel");
+            if (!oPOModel) {
+                oPOModel = new JSONModel();
+                this.getView().setModel(oPOModel, "poModel");
+            }
+
+            oPOModel.setData({
+                prNumber: sPR,
+                prItem: sItem,
+                material: oRowData.Material || "-",
+                materialText: oRowData.PurchaseRequisitionItemText || "-",
+                plant: oRowData.Plant || "-",
+                purchasingGroup: oRowData.PurchasingGroup || "-",
+                poCount: aRelatedPOs.length,
+                poList: aRelatedPOs
+            });
+
+            if (!this._pPODialog) {
+                this._pPODialog = Fragment.load({
+                    id: this.getView().getId(),
+                    name: "prpayment.projectprpayment.view.PODialog",
+                    controller: this
+                }).then((oDialog) => {
+                    this.getView().addDependent(oDialog);
+                    return oDialog;
+                });
+            }
+
+            this._pPODialog.then((oDialog) => {
+                oDialog.open();
+            });
+        },
+
+        /**
+         * Closes PO List Modal Dialog
+         */
+        onClosePODialog: function () {
+            if (this._pPODialog) {
+                this._pPODialog.then((oDialog) => {
+                    oDialog.close();
+                });
+            }
         },
 
         /**
