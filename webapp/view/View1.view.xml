@@ -708,7 +708,7 @@
                             </Column>
 
                             <!-- 26. Detail Column (Paling Kanan) -->
-                            <Column width="110px" hAlign="Center">
+                            <Column width="80px" hAlign="Center">
                                 <Text text="Detail" tooltip="Buka Purchase Requisition di aplikasi standard Manage Purchase Requisitions" />
                             </Column>
                         </columns>
@@ -843,10 +843,8 @@
 
                                     <!-- 26. Action Button Navigasi Detail PR (Paling Kanan) -->
                                     <Button
-                                        text="Detail"
                                         icon="sap-icon://navigation-right-arrow"
-                                        iconFirst="false"
-                                        type="Emphasized"
+                                        type="Transparent"
                                         tooltip="Buka PR {tableModel>PurchaseRequisition} (Item {tableModel>PurchaseRequisitionItem}) di Manage Purchase Requisitions"
                                         press=".onOpenStandardPR" />
                                 </cells>
