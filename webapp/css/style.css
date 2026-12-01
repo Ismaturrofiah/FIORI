@@ -1,6 +1,24 @@
  /* Custom Styling for PR to Payment Report */
 
+ .kpiGridRow {
+     display: grid !important;
+     grid-template-columns: repeat(5, minmax(0, 1fr));
+     gap: 0.75rem;
+     width: 100% !important;
+     box-sizing: border-box;
+ }
+
+ @media (max-width: 1024px) {
+     .kpiGridRow {
+         grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+     }
+ }
+
+ .kpiGridRow .sapMGT,
  .kpiTile {
+     width: 100% !important;
+     max-width: none !important;
+     margin: 0 !important;
      cursor: pointer;
      border-radius: 8px;
      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
@@ -23,6 +41,10 @@
 
  .kpiTileError {
      border-top: 3px solid #bb0000;
+ }
+
+ .kpiTileWarning {
+     border-top: 3px solid #0a6ed1;
  }
 
  .filterPanel {
@@ -60,4 +82,229 @@
      outline: 2px solid var(--sapSelectedColor, #0854a0);
      outline-offset: 2px;
      background-color: var(--sapList_SelectionBackgroundColor, #e5f0fa);
+ }
+
+ /* Charts Split Row: Process Status Overview (Left) + PR to GR Aging (Right) fixed in one screen */
+ .chartsSplitContainer {
+     display: flex !important;
+     flex-direction: row !important;
+     flex-wrap: nowrap !important;
+     gap: 1rem;
+     width: auto !important;
+     align-items: stretch !important;
+     box-sizing: border-box;
+ }
+
+ .chartSplitPanel {
+     flex: 1 1 50% !important;
+     min-width: 0;
+     background-color: var(--sapList_Background, #ffffff);
+ }
+
+ .processChartBody {
+     width: auto !important;
+     min-height: 206px;
+     gap: 1rem;
+     box-sizing: border-box;
+ }
+
+ .processDonutWrap {
+     width: 170px;
+     height: 170px;
+     flex: 0 0 170px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+ }
+
+ .processDonutSvgEl {
+     width: 170px;
+     height: 170px;
+     display: block;
+ }
+
+ .donutCenterCount {
+     font-size: 24px;
+     font-weight: 700;
+     fill: #32363a;
+     font-family: "72", "72full", Arial, Helvetica, sans-serif;
+ }
+
+ .donutCenterLabel {
+     font-size: 11px;
+     font-weight: 600;
+     fill: #6a6d70;
+     font-family: "72", "72full", Arial, Helvetica, sans-serif;
+ }
+
+ .donutCenterHole {
+     fill: var(--sapList_Background, #ffffff);
+ }
+
+ .donutEmptyRing {
+     stroke: var(--sapList_BorderColor, #e5e5e5);
+ }
+
+ .processLegendBox {
+     flex: 1 1 auto;
+     min-width: 0;
+     gap: 0.45rem;
+ }
+
+ .processLegendRow {
+     width: 100%;
+     padding: 0.25rem 0.5rem;
+     border-radius: 6px;
+     background-color: rgba(0, 0, 0, 0.02);
+     box-sizing: border-box;
+ }
+
+ .processLegendDot {
+     display: inline-block;
+     width: 12px;
+     height: 12px;
+     border-radius: 3px;
+     flex-shrink: 0;
+     vertical-align: middle;
+ }
+
+ .processLegendLabel {
+     font-size: 0.85rem;
+     font-weight: 600;
+     color: var(--sapTextColor, #32363a);
+ }
+
+ .processLegendCount {
+     font-size: 0.85rem;
+     font-weight: 700;
+     color: var(--sapTextColor, #32363a);
+ }
+
+ /* PR to GR Aging Vertical Bar Chart */
+ .agingChartPanel {
+     background-color: var(--sapList_Background, #ffffff);
+ }
+
+ .agingChartOuter {
+     width: auto !important;
+     box-sizing: border-box;
+     align-items: flex-start !important;
+ }
+
+ .agingYAxis {
+     width: 36px;
+     height: 162px;
+     padding-top: 34px;
+     padding-right: 8px;
+     box-sizing: border-box;
+     flex: 0 0 36px;
+ }
+
+ .agingAxisTick {
+     font-size: 0.75rem;
+     color: var(--sapContent_LabelColor, #6a6d70);
+     line-height: 1;
+ }
+
+ .agingPlotWrapper {
+     flex: 1 1 auto;
+     min-width: 0;
+ }
+
+ .agingBarsPlotArea {
+     width: 100%;
+     align-items: stretch !important;
+ }
+
+ .agingBarColumn {
+     flex: 1 1 0;
+     min-width: 0;
+     cursor: pointer;
+     border-radius: 8px;
+     padding-bottom: 6px;
+     transition: background-color 0.2s ease, outline-color 0.2s ease;
+ }
+
+ .agingBarColumn:hover {
+     background-color: rgba(8, 84, 160, 0.05);
+ }
+
+ .agingBarColumn[data-aging-active="true"] {
+     background-color: var(--sapList_SelectionBackgroundColor, #e5f0fa);
+     outline: 2px solid var(--sapSelectedColor, #0854a0);
+     outline-offset: -2px;
+ }
+
+ .agingBarTrack {
+     width: 100%;
+     height: 162px;
+     flex: 0 0 162px;
+     padding-top: 6px;
+     box-sizing: border-box;
+     border-bottom: 2px solid #89919a;
+     background-image: linear-gradient(#e5e5e5, #e5e5e5), linear-gradient(#e5e5e5, #e5e5e5);
+     background-size: 100% 1px, 100% 1px;
+     background-position: left bottom 60px, left bottom 120px;
+     background-repeat: no-repeat;
+ }
+
+ .agingBarValue {
+     font-size: 0.875rem;
+     font-weight: bold;
+     color: var(--sapTextColor, #32363a);
+     margin-bottom: 4px;
+     line-height: 18px;
+ }
+
+ .agingBarFill {
+     border-radius: 6px 6px 0 0;
+     transition: height 0.3s ease, opacity 0.2s ease, transform 0.2s ease;
+     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+ }
+
+ .agingBarColumn:hover .agingBarFill {
+     transform: translateY(-1px);
+     filter: brightness(1.08);
+ }
+
+ .agingBarColumn[data-aging-dimmed="true"] .agingBarFill {
+     opacity: 0.35;
+ }
+
+ .agingBarGreen {
+     background-color: #2b7c2b;
+ }
+
+ .agingBarBlue {
+     background-color: #0a6ed1;
+ }
+
+ .agingBarOrange {
+     background-color: #e9730c;
+ }
+
+ .agingBarRed {
+     background-color: #bb0000;
+ }
+
+ .agingBarLabelBox {
+     padding: 8px 4px 2px 4px;
+     text-align: center;
+     width: 100%;
+     box-sizing: border-box;
+ }
+
+ .agingBarCategoryText {
+     font-size: 0.82rem;
+     font-weight: bold;
+     color: var(--sapTextColor, #32363a);
+     text-align: center;
+     white-space: nowrap;
+ }
+
+ .agingBarSubText {
+     font-size: 0.7rem;
+     color: var(--sapContent_LabelColor, #6a6d70);
+     text-align: center;
+     white-space: nowrap;
  }

@@ -43,6 +43,8 @@
                 <Property Name="PurchaseRequisition" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Purchase Requisition" sap:quickinfo="Purchase Requisition Number"/>
                 <Property Name="PurchaseRequisitionItem" Type="Edm.String" Nullable="false" MaxLength="5" sap:display-format="NonNegative" sap:label="Requisn. item" sap:quickinfo="Item number of purchase requisition"/>
                 <Property Name="PurchaseReqnCreationDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Creation Date" sap:quickinfo="Purchasing Document Creation Date"/>
+                <Property Name="PurgDocPriceDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Price Date" sap:quickinfo="Purchasing Document Price Date"/>
+                <Property Name="DeliveryDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Delivery Date" sap:quickinfo="Item Delivery Date"/>
                 <Property Name="Material" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Material" sap:quickinfo="Material Number"/>
                 <Property Name="PurchaseRequisitionItemText" Type="Edm.String" MaxLength="40" sap:label="Short Text"/>
                 <Property Name="Plant" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Plant"/>
@@ -67,6 +69,7 @@
                 <Property Name="DayOpen" Type="Edm.Int32"/>
                 <Property Name="IsClosed" Type="Edm.String" MaxLength="1" sap:label="Is Closed" sap:quickinfo="PO Is Closed"/>
                 <Property Name="IsCompletelyDelivered" Type="Edm.String" MaxLength="1" sap:label="Completely Delivered" sap:quickinfo="PR Is Completely Delivered"/>
+                <Property Name="IsDeliveryCompleted" Type="Edm.String" MaxLength="1" sap:label="Delivery Completed" sap:quickinfo="PO Delivery Completed"/>
             </EntityType>
             <EntityContainer Name="Z_PRTOPAYMENT_CDS_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
                 <EntitySet Name="Z_PRtoPayment" EntityType="Z_PRTOPAYMENT_CDS.Z_PRtoPaymentType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>

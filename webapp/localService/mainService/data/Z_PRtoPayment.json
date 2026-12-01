@@ -26,7 +26,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1767600000000)/",
+    "DeliveryDate": "/Date(1767175200000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000102",
@@ -55,7 +58,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1771401600000)/",
+    "DeliveryDate": "/Date(1769421600000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000103",
@@ -78,13 +84,16 @@
     "GRQuantity": "40.000",
     "GRUnit": "LTR",
     "IRDocument": "5100002203",
-    "PurchaseOrderAmount": "3200000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1773568800000)/",
     "PaymentStatus": "OPEN",
     "DayOpen": 18,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1774166400000)/",
+    "DeliveryDate": "/Date(1770631200000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000104",
@@ -113,7 +122,10 @@
     "PaymentStatus": "PARTIAL",
     "DayOpen": 28,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1776412800000)/",
+    "DeliveryDate": "/Date(1775988000000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000105",
@@ -136,13 +148,16 @@
     "GRQuantity": "10.000",
     "GRUnit": "AU",
     "IRDocument": "5100002205",
-    "PurchaseOrderAmount": "450000000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1779357600000)/",
     "PaymentStatus": "OVERDUE",
     "DayOpen": 50,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1780128000000)/",
+    "DeliveryDate": "/Date(1778234400000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000106",
@@ -171,7 +186,10 @@
     "PaymentStatus": "PENDING GR",
     "DayOpen": 5,
     "IsClosed": "X",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1783152000000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000107",
@@ -197,10 +215,13 @@
     "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": null,
-    "PaymentStatus": "PENDING IR",
+    "PaymentStatus": "Pending Invoice",
     "DayOpen": 12,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1785312000000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000108",
@@ -229,7 +250,10 @@
     "PaymentStatus": "OPEN PR",
     "DayOpen": 0,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1789113600000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000109",
@@ -258,7 +282,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1789804800000)/",
+    "DeliveryDate": "/Date(1786874400000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000110",
@@ -287,7 +314,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1791360000000)/",
+    "DeliveryDate": "/Date(1788256800000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000111",
@@ -310,13 +340,16 @@
     "GRQuantity": "20.000",
     "GRUnit": "KG",
     "IRDocument": "5100002211",
-    "PurchaseOrderAmount": "3000000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1794477600000)/",
     "PaymentStatus": "OPEN",
     "DayOpen": 18,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1795766400000)/",
+    "DeliveryDate": "/Date(1793959200000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000112",
@@ -345,7 +378,10 @@
     "PaymentStatus": "PARTIAL",
     "DayOpen": 28,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1769846400000)/",
+    "DeliveryDate": "/Date(1767520800000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000113",
@@ -368,13 +404,16 @@
     "GRQuantity": "40.000",
     "GRUnit": "LTR",
     "IRDocument": "5100002213",
-    "PurchaseOrderAmount": "3200000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1771408800000)/",
     "PaymentStatus": "OVERDUE",
     "DayOpen": 58,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1771488000000)/",
+    "DeliveryDate": "/Date(1769248800000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000114",
@@ -403,7 +442,10 @@
     "PaymentStatus": "PENDING GR",
     "DayOpen": 5,
     "IsClosed": "X",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1774598400000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000115",
@@ -429,10 +471,13 @@
     "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": null,
-    "PaymentStatus": "PENDING IR",
+    "PaymentStatus": "Pending Invoice",
     "DayOpen": 12,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1777622400000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000116",
@@ -461,7 +506,10 @@
     "PaymentStatus": "OPEN PR",
     "DayOpen": 0,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1779609600000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000117",
@@ -490,7 +538,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1783584000000)/",
+    "DeliveryDate": "/Date(1779012000000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000118",
@@ -519,7 +570,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1784188800000)/",
+    "DeliveryDate": "/Date(1782813600000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000119",
@@ -542,13 +596,16 @@
     "GRQuantity": "50.000",
     "GRUnit": "PC",
     "IRDocument": "5100002219",
-    "PurchaseOrderAmount": "5500.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "USD",
     "PostingDate": "/Date(1786269600000)/",
     "PaymentStatus": "OPEN",
     "DayOpen": 18,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1786262400000)/",
+    "DeliveryDate": "/Date(1785492000000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000120",
@@ -577,7 +634,10 @@
     "PaymentStatus": "PARTIAL",
     "DayOpen": 28,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1790236800000)/",
+    "DeliveryDate": "/Date(1786701600000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000121",
@@ -600,13 +660,16 @@
     "GRQuantity": "20.000",
     "GRUnit": "KG",
     "IRDocument": "5100002221",
-    "PurchaseOrderAmount": "3000000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1792058400000)/",
     "PaymentStatus": "OVERDUE",
     "DayOpen": 66,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1793174400000)/",
+    "DeliveryDate": "/Date(1788084000000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000122",
@@ -635,7 +698,10 @@
     "PaymentStatus": "PENDING GR",
     "DayOpen": 5,
     "IsClosed": "X",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1794643200000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000123",
@@ -661,10 +727,13 @@
     "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": null,
-    "PaymentStatus": "PENDING IR",
+    "PaymentStatus": "Pending Invoice",
     "DayOpen": 12,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1770278400000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000124",
@@ -693,7 +762,10 @@
     "PaymentStatus": "OPEN PR",
     "DayOpen": 0,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1773302400000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000125",
@@ -722,7 +794,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1774512000000)/",
+    "DeliveryDate": "/Date(1774087200000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000126",
@@ -751,7 +826,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1778054400000)/",
+    "DeliveryDate": "/Date(1776247200000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000127",
@@ -774,13 +852,16 @@
     "GRQuantity": "30.000",
     "GRUnit": "KG",
     "IRDocument": "5100002227",
-    "PurchaseOrderAmount": "1650000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1778061600000)/",
     "PaymentStatus": "OPEN",
     "DayOpen": 18,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1778659200000)/",
+    "DeliveryDate": "/Date(1776420000000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000128",
@@ -809,7 +890,10 @@
     "PaymentStatus": "PARTIAL",
     "DayOpen": 28,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1781164800000)/",
+    "DeliveryDate": "/Date(1776679200000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000129",
@@ -832,13 +916,16 @@
     "GRQuantity": "50.000",
     "GRUnit": "PC",
     "IRDocument": "5100002229",
-    "PurchaseOrderAmount": "5500.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "USD",
     "PostingDate": "/Date(1783850400000)/",
     "PaymentStatus": "OVERDUE",
     "DayOpen": 74,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1784620800000)/",
+    "DeliveryDate": "/Date(1783332000000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000130",
@@ -867,7 +954,10 @@
     "PaymentStatus": "PENDING GR",
     "DayOpen": 5,
     "IsClosed": "X",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1787644800000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000131",
@@ -893,10 +983,13 @@
     "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": null,
-    "PaymentStatus": "PENDING IR",
+    "PaymentStatus": "Pending Invoice",
     "DayOpen": 12,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1789545600000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000132",
@@ -925,7 +1018,10 @@
     "PaymentStatus": "OPEN PR",
     "DayOpen": 0,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1793606400000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000133",
@@ -954,7 +1050,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1796630400000)/",
+    "DeliveryDate": "/Date(1794564000000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000134",
@@ -983,7 +1082,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1769587200000)/",
+    "DeliveryDate": "/Date(1767520800000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000135",
@@ -1006,13 +1108,16 @@
     "GRQuantity": "10.000",
     "GRUnit": "AU",
     "IRDocument": "5100002235",
-    "PurchaseOrderAmount": "450000000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1772272800000)/",
     "PaymentStatus": "OPEN",
     "DayOpen": 18,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1773734400000)/",
+    "DeliveryDate": "/Date(1767607200000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000136",
@@ -1041,7 +1146,10 @@
     "PaymentStatus": "PARTIAL",
     "DayOpen": 28,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1774166400000)/",
+    "DeliveryDate": "/Date(1772272800000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000137",
@@ -1064,13 +1172,16 @@
     "GRQuantity": "30.000",
     "GRUnit": "KG",
     "IRDocument": "5100002237",
-    "PurchaseOrderAmount": "1650000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1775728800000)/",
     "PaymentStatus": "OVERDUE",
     "DayOpen": 47,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1775462400000)/",
+    "DeliveryDate": "/Date(1774951200000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000138",
@@ -1099,7 +1210,10 @@
     "PaymentStatus": "PENDING GR",
     "DayOpen": 5,
     "IsClosed": "X",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1779091200000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000139",
@@ -1125,10 +1239,13 @@
     "PurchaseOrderAmount": "0.000",
     "Currency": "USD",
     "PostingDate": null,
-    "PaymentStatus": "PENDING IR",
+    "PaymentStatus": "Pending Invoice",
     "DayOpen": 12,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1782115200000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000140",
@@ -1157,7 +1274,10 @@
     "PaymentStatus": "OPEN PR",
     "DayOpen": 0,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1784361600000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000141",
@@ -1186,7 +1306,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1788076800000)/",
+    "DeliveryDate": "/Date(1784973600000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000142",
@@ -1215,7 +1338,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1791100800000)/",
+    "DeliveryDate": "/Date(1787392800000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000143",
@@ -1238,13 +1364,16 @@
     "GRQuantity": "40.000",
     "GRUnit": "LTR",
     "IRDocument": "5100002243",
-    "PurchaseOrderAmount": "3200000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1793095200000)/",
     "PaymentStatus": "OPEN",
     "DayOpen": 18,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1792742400000)/",
+    "DeliveryDate": "/Date(1792576800000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000144",
@@ -1273,7 +1402,10 @@
     "PaymentStatus": "PARTIAL",
     "DayOpen": 28,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1797062400000)/",
+    "DeliveryDate": "/Date(1794736800000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000145",
@@ -1296,13 +1428,16 @@
     "GRQuantity": "10.000",
     "GRUnit": "AU",
     "IRDocument": "5100002245",
-    "PurchaseOrderAmount": "450000000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1767693600000)/",
     "PaymentStatus": "OVERDUE",
     "DayOpen": 55,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1768809600000)/",
+    "DeliveryDate": "/Date(1766224800000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000146",
@@ -1331,7 +1466,10 @@
     "PaymentStatus": "PENDING GR",
     "DayOpen": 5,
     "IsClosed": "X",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1770537600000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000147",
@@ -1357,10 +1495,13 @@
     "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": null,
-    "PaymentStatus": "PENDING IR",
+    "PaymentStatus": "Pending Invoice",
     "DayOpen": 12,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1774598400000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000148",
@@ -1389,7 +1530,10 @@
     "PaymentStatus": "OPEN PR",
     "DayOpen": 0,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1777622400000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000149",
@@ -1418,7 +1562,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1779264000000)/",
+    "DeliveryDate": "/Date(1775901600000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000150",
@@ -1447,7 +1594,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1782547200000)/",
+    "DeliveryDate": "/Date(1781517600000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000151",
@@ -1470,13 +1620,16 @@
     "GRQuantity": "20.000",
     "GRUnit": "KG",
     "IRDocument": "5100002251",
-    "PurchaseOrderAmount": "3000000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1784887200000)/",
     "PaymentStatus": "OPEN",
     "DayOpen": 18,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1785484800000)/",
+    "DeliveryDate": "/Date(1783936800000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000152",
@@ -1505,7 +1658,10 @@
     "PaymentStatus": "PARTIAL",
     "DayOpen": 28,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1787644800000)/",
+    "DeliveryDate": "/Date(1786010400000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000153",
@@ -1528,13 +1684,16 @@
     "GRQuantity": "40.000",
     "GRUnit": "LTR",
     "IRDocument": "5100002253",
-    "PurchaseOrderAmount": "3200000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1790589600000)/",
     "PaymentStatus": "OVERDUE",
     "DayOpen": 63,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1791532800000)/",
+    "DeliveryDate": "/Date(1787047200000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000154",
@@ -1563,7 +1722,10 @@
     "PaymentStatus": "PENDING GR",
     "DayOpen": 5,
     "IsClosed": "X",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1792137600000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000155",
@@ -1589,10 +1751,13 @@
     "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": null,
-    "PaymentStatus": "PENDING IR",
+    "PaymentStatus": "Pending Invoice",
     "DayOpen": 12,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1794297600000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000156",
@@ -1621,7 +1786,10 @@
     "PaymentStatus": "OPEN PR",
     "DayOpen": 0,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1737705600000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000157",
@@ -1650,7 +1818,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1740729600000)/",
+    "DeliveryDate": "/Date(1739095200000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000158",
@@ -1679,7 +1850,10 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1742025600000)/",
+    "DeliveryDate": "/Date(1741514400000)/",
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000159",
@@ -1702,13 +1876,16 @@
     "GRQuantity": "50.000",
     "GRUnit": "PC",
     "IRDocument": "5100002259",
-    "PurchaseOrderAmount": "5500.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "USD",
     "PostingDate": "/Date(1745229600000)/",
     "PaymentStatus": "OPEN",
     "DayOpen": 18,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1746518400000)/",
+    "DeliveryDate": "/Date(1743069600000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000160",
@@ -1737,7 +1914,10 @@
     "PaymentStatus": "PARTIAL",
     "DayOpen": 28,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1749456000000)/",
+    "DeliveryDate": "/Date(1744192800000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000161",
@@ -1760,13 +1940,16 @@
     "GRQuantity": "20.000",
     "GRUnit": "KG",
     "IRDocument": "5100002261",
-    "PurchaseOrderAmount": "3000000.000",
+    "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": "/Date(1719482400000)/",
     "PaymentStatus": "OVERDUE",
     "DayOpen": 71,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1719475200000)/",
+    "DeliveryDate": "/Date(1718964000000)/",
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000162",
@@ -1795,7 +1978,10 @@
     "PaymentStatus": "PENDING GR",
     "DayOpen": 5,
     "IsClosed": "X",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1722844800000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000163",
@@ -1821,10 +2007,13 @@
     "PurchaseOrderAmount": "0.000",
     "Currency": "IDR",
     "PostingDate": null,
-    "PaymentStatus": "PENDING IR",
+    "PaymentStatus": "Pending Invoice",
     "DayOpen": 12,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1723536000000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": "X"
   },
   {
     "PurchaseRequisition": "1000000164",
@@ -1853,7 +2042,10 @@
     "PaymentStatus": "OPEN PR",
     "DayOpen": 0,
     "IsClosed": "",
-    "IsCompletelyDelivered": ""
+    "IsCompletelyDelivered": "",
+    "PurgDocPriceDate": "/Date(1725523200000)/",
+    "DeliveryDate": null,
+    "IsDeliveryCompleted": ""
   },
   {
     "PurchaseRequisition": "1000000165",
@@ -1882,6 +2074,9 @@
     "PaymentStatus": "PAID",
     "DayOpen": 0,
     "IsClosed": "X",
-    "IsCompletelyDelivered": "X"
+    "IsCompletelyDelivered": "X",
+    "PurgDocPriceDate": "/Date(1729497600000)/",
+    "DeliveryDate": "/Date(1727604000000)/",
+    "IsDeliveryCompleted": "X"
   }
 ]

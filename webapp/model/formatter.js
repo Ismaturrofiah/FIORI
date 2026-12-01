@@ -55,7 +55,7 @@ sap.ui.define([
             if (s.includes("PENDING GR")) {
                 return "sap-icon://shipping-status";
             }
-            if (s.includes("PENDING IR")) {
+            if (s.includes("PENDING INVOICE") || s.includes("PENDING IR")) {
                 return "sap-icon://receipt";
             }
             if (s.includes("OPEN PR")) {

@@ -208,17 +208,15 @@
                         </layout:Grid>
                     </Panel>
 
-                    <!-- 2. RINGKASAN HIGHLIGHT (TOTAL PR, PR OPEN, PO OPEN) -->
-                    <layout:Grid class="kpiGrid">
+                    <!-- 2. RINGKASAN HIGHLIGHT (TOTAL PR, PR OPEN, PO OPEN, GR PENDING, INVOICE PENDING) -->
+                    <HBox class="kpiGridRow">
                         <!-- 2.1 Total PR Document (Periode Berjalan / Dinamis Sesuai Filter) - klik untuk tampilkan semua -->
                         <GenericTile
-                            class="kpiTile sapUiTinyMargin"
+                            width="100%"
+                            class="kpiTile"
                             header="{i18n>kpiTotalDocs}"
                             press=".onKpiTilePress"
                             headerImage="sap-icon://documents">
-                            <layoutData>
-                                <layout:GridData span="XL4 L4 M4 S12" />
-                            </layoutData>
                             <TileContent unit="Dokumen">
                                 <NumericContent
                                     value="{viewModel>/kpiTotal}"
@@ -231,15 +229,14 @@
                             </customData>
                         </GenericTile>
 
-                        <!-- 2.2 PR Open (PurchaseOrder kosong) - klik untuk filter tabel -->
+                        <!-- 2.2 PR Open (IsClosed != 'X') - klik untuk filter tabel -->
                         <GenericTile
-                            class="kpiTile kpiTileCritical sapUiTinyMargin"
+                            width="100%"
+                            class="kpiTile kpiTileCritical"
                             header="{i18n>kpiPROpen}"
+                            subheader="{i18n>kpiPROpenSub}"
                             press=".onKpiTilePress"
                             headerImage="sap-icon://document">
-                            <layoutData>
-                                <layout:GridData span="XL4 L4 M4 S12" />
-                            </layoutData>
                             <TileContent unit="Dokumen">
                                 <NumericContent
                                     value="{viewModel>/kpiPROpen}"
@@ -252,15 +249,14 @@
                             </customData>
                         </GenericTile>
 
-                        <!-- 2.3 PO Open (PurchaseOrder terisi, GRDocument kosong) - klik untuk filter tabel -->
+                        <!-- 2.3 PO Open (IsDeliveryCompleted != 'X') - klik untuk filter tabel -->
                         <GenericTile
-                            class="kpiTile kpiTileCritical sapUiTinyMargin"
+                            width="100%"
+                            class="kpiTile kpiTileCritical"
                             header="{i18n>kpiPOOpen}"
+                            subheader="{i18n>kpiPOOpenSub}"
                             press=".onKpiTilePress"
                             headerImage="sap-icon://cart">
-                            <layoutData>
-                                <layout:GridData span="XL4 L4 M4 S12" />
-                            </layoutData>
                             <TileContent unit="Dokumen">
                                 <NumericContent
                                     value="{viewModel>/kpiPOOpen}"
@@ -272,7 +268,47 @@
                                 <core:CustomData key="highlight-active" value="{= ${viewModel>/selectedHighlight} === 'PO_OPEN' ? 'true' : 'false' }" writeToDom="true" />
                             </customData>
                         </GenericTile>
-                    </layout:Grid>
+
+                        <!-- 2.4 GR Pending (GRDocument kosong) - klik untuk filter tabel -->
+                        <GenericTile
+                            width="100%"
+                            class="kpiTile kpiTileWarning"
+                            header="{i18n>kpiGRPending}"
+                            subheader="{i18n>kpiGRPendingSub}"
+                            press=".onKpiTilePress"
+                            headerImage="sap-icon://shipping-status">
+                            <TileContent unit="Dokumen">
+                                <NumericContent
+                                    value="{viewModel>/kpiGRPending}"
+                                    valueColor="Critical"
+                                    icon="sap-icon://inbox" />
+                            </TileContent>
+                            <customData>
+                                <core:CustomData key="filterKey" value="GR_PENDING" />
+                                <core:CustomData key="highlight-active" value="{= ${viewModel>/selectedHighlight} === 'GR_PENDING' ? 'true' : 'false' }" writeToDom="true" />
+                            </customData>
+                        </GenericTile>
+
+                        <!-- 2.5 Invoice Pending (PaymentStatus = Pending Invoice) - klik untuk filter tabel -->
+                        <GenericTile
+                            width="100%"
+                            class="kpiTile kpiTileError"
+                            header="{i18n>kpiInvoicePending}"
+                            subheader="{i18n>kpiInvoicePendingSub}"
+                            press=".onKpiTilePress"
+                            headerImage="sap-icon://receipt">
+                            <TileContent unit="Dokumen">
+                                <NumericContent
+                                    value="{viewModel>/kpiInvoicePending}"
+                                    valueColor="Error"
+                                    icon="sap-icon://pending" />
+                            </TileContent>
+                            <customData>
+                                <core:CustomData key="filterKey" value="INVOICE_PENDING" />
+                                <core:CustomData key="highlight-active" value="{= ${viewModel>/selectedHighlight} === 'INVOICE_PENDING' ? 'true' : 'false' }" writeToDom="true" />
+                            </customData>
+                        </GenericTile>
+                    </HBox>
                 </f:content>
             </f:DynamicPageHeader>
         </f:header>
@@ -280,6 +316,220 @@
         <!-- Dynamic Page Content (Report Table with all 25 CDS Columns + Pagination) -->
         <f:content>
             <VBox class="sapUiNoContentPadding">
+                <!-- 3. GRAFIK OVERVIEW (Kiri: Process Status Overview Donat | Kanan: PR to GR Aging Batang Vertikal) -->
+                <HBox
+                    alignItems="Stretch"
+                    class="chartsSplitContainer sapUiResponsiveMargin">
+                    <!-- 3.1 Grafik Lingkaran Donat: Process Status Overview -->
+                    <Panel
+                        id="processChartPanel"
+                        expandable="false"
+                        class="sapUiNoContentPadding filterPanel chartSplitPanel">
+                        <headerToolbar>
+                            <OverflowToolbar height="2.75rem">
+                                <core:Icon src="sap-icon://pie-chart" color="#0854a0" />
+                                <Title text="{i18n>processChartTitle}" level="H4" />
+                                <ToolbarSpacer />
+                                <ObjectStatus
+                                    text="Total: {viewModel>/processChart/totalPR} PR"
+                                    state="Information" />
+                            </OverflowToolbar>
+                        </headerToolbar>
+
+                        <HBox
+                            alignItems="Center"
+                            justifyContent="SpaceBetween"
+                            class="processChartBody sapUiSmallMargin">
+                            <!-- Donut SVG (Bolong Tengah dengan Total PR) -->
+                            <core:HTML
+                                id="processDonutSvg"
+                                preferDOM="false"
+                                content="{viewModel>/processChart/svgHtml}" />
+
+                            <!-- Legenda di Samping Kanan Grafik Lingkaran -->
+                            <VBox
+                                items="{viewModel>/processChart/items}"
+                                justifyContent="Center"
+                                class="processLegendBox">
+                                <HBox
+                                    width="100%"
+                                    alignItems="Center"
+                                    justifyContent="SpaceBetween"
+                                    class="processLegendRow">
+                                    <HBox alignItems="Center">
+                                        <core:HTML
+                                            preferDOM="false"
+                                            content="{viewModel>dotHtml}" />
+                                        <Text
+                                            text="{viewModel>label}"
+                                            class="processLegendLabel sapUiTinyMarginBegin" />
+                                    </HBox>
+                                    <HBox alignItems="Center" class="sapUiSmallMarginBegin">
+                                        <Text
+                                            text="{viewModel>countText}"
+                                            class="processLegendCount sapUiTinyMarginEnd" />
+                                        <ObjectStatus
+                                            text="{viewModel>percentText}"
+                                            state="{viewModel>state}" />
+                                    </HBox>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                    </Panel>
+
+                    <!-- 3.2 Grafik Batang Vertikal: PR to GR Aging -->
+                    <Panel
+                        id="agingChartPanel"
+                        expandable="false"
+                        class="sapUiNoContentPadding filterPanel chartSplitPanel agingChartPanel">
+                        <headerToolbar>
+                            <OverflowToolbar height="2.75rem">
+                                <core:Icon src="sap-icon://bar-chart" color="#0854a0" />
+                                <Title text="{i18n>agingChartTitle}" level="H4" />
+                                <ObjectStatus
+                                    text="{viewModel>/agingChartSummary}"
+                                    state="Information"
+                                    class="sapUiTinyMarginBegin" />
+                                <ToolbarSpacer />
+                                <ObjectStatus
+                                    text="{viewModel>/agingActiveLabel}"
+                                    state="Success"
+                                    visible="{= !!${viewModel>/selectedAging} }"
+                                    class="sapUiTinyMarginEnd" />
+                                <Button
+                                    text="{i18n>btnResetAgingFilter}"
+                                    icon="sap-icon://clear-filter"
+                                    type="Transparent"
+                                    visible="{= !!${viewModel>/selectedAging} }"
+                                    press=".onClearAgingFilter" />
+                            </OverflowToolbar>
+                        </headerToolbar>
+
+                        <HBox
+                            alignItems="Start"
+                            class="agingChartOuter sapUiSmallMargin">
+                            <!-- Y-Axis Scale -->
+                            <VBox
+                                justifyContent="SpaceBetween"
+                                alignItems="End"
+                                class="agingYAxis">
+                                <Text text="{viewModel>/agingChart/maxTick}" class="agingAxisTick" />
+                                <Text text="{viewModel>/agingChart/midTick}" class="agingAxisTick" />
+                                <Text text="0" class="agingAxisTick" />
+                            </VBox>
+
+                            <!-- Plot Area + 4 Clickable Vertical Bars -->
+                            <VBox width="100%" class="agingPlotWrapper">
+                                <HBox
+                                    width="100%"
+                                    alignItems="Stretch"
+                                    justifyContent="SpaceBetween"
+                                    class="agingBarsPlotArea">
+                                    <!-- Bar 1: 0 - 7 days -->
+                                    <VBox
+                                        id="agingBar0_7"
+                                        alignItems="Center"
+                                        justifyContent="Start"
+                                        class="agingBarColumn"
+                                        tooltip="Klik untuk filter: selisih Creation Date - PurgDocPriceDate &lt;= 7 hari">
+                                        <customData>
+                                            <core:CustomData key="agingKey" value="0_7" />
+                                            <core:CustomData key="aging-active" value="{= ${viewModel>/selectedAging} === '0_7' ? 'true' : 'false' }" writeToDom="true" />
+                                            <core:CustomData key="aging-dimmed" value="{= !!${viewModel>/selectedAging} &amp;&amp; ${viewModel>/selectedAging} !== '0_7' ? 'true' : 'false' }" writeToDom="true" />
+                                        </customData>
+                                        <VBox width="100%" alignItems="Center" justifyContent="End" height="162px" class="agingBarTrack">
+                                            <Text text="{viewModel>/agingChart/bar0to7/count}" class="agingBarValue" />
+                                            <VBox
+                                                width="48px"
+                                                height="{viewModel>/agingChart/bar0to7/height}"
+                                                class="agingBarFill agingBarGreen" />
+                                        </VBox>
+                                        <VBox alignItems="Center" class="agingBarLabelBox">
+                                            <Text text="0 - 7 days" class="agingBarCategoryText" />
+                                            <Text text="Creation - Price ≤7h" class="agingBarSubText" />
+                                        </VBox>
+                                    </VBox>
+
+                                    <!-- Bar 2: 8 - 14 days -->
+                                    <VBox
+                                        id="agingBar8_14"
+                                        alignItems="Center"
+                                        justifyContent="Start"
+                                        class="agingBarColumn"
+                                        tooltip="Klik untuk filter: selisih PostingDate - DeliveryDate 8 - 14 hari">
+                                        <customData>
+                                            <core:CustomData key="agingKey" value="8_14" />
+                                            <core:CustomData key="aging-active" value="{= ${viewModel>/selectedAging} === '8_14' ? 'true' : 'false' }" writeToDom="true" />
+                                            <core:CustomData key="aging-dimmed" value="{= !!${viewModel>/selectedAging} &amp;&amp; ${viewModel>/selectedAging} !== '8_14' ? 'true' : 'false' }" writeToDom="true" />
+                                        </customData>
+                                        <VBox width="100%" alignItems="Center" justifyContent="End" height="162px" class="agingBarTrack">
+                                            <Text text="{viewModel>/agingChart/bar8to14/count}" class="agingBarValue" />
+                                            <VBox
+                                                width="48px"
+                                                height="{viewModel>/agingChart/bar8to14/height}"
+                                                class="agingBarFill agingBarBlue" />
+                                        </VBox>
+                                        <VBox alignItems="Center" class="agingBarLabelBox">
+                                            <Text text="8 - 14 days" class="agingBarCategoryText" />
+                                            <Text text="Posting - Deliv. 8-14h" class="agingBarSubText" />
+                                        </VBox>
+                                    </VBox>
+
+                                    <!-- Bar 3: 15 - 30 days -->
+                                    <VBox
+                                        id="agingBar15_30"
+                                        alignItems="Center"
+                                        justifyContent="Start"
+                                        class="agingBarColumn"
+                                        tooltip="Klik untuk filter: selisih PostingDate - DeliveryDate 15 - 30 hari">
+                                        <customData>
+                                            <core:CustomData key="agingKey" value="15_30" />
+                                            <core:CustomData key="aging-active" value="{= ${viewModel>/selectedAging} === '15_30' ? 'true' : 'false' }" writeToDom="true" />
+                                            <core:CustomData key="aging-dimmed" value="{= !!${viewModel>/selectedAging} &amp;&amp; ${viewModel>/selectedAging} !== '15_30' ? 'true' : 'false' }" writeToDom="true" />
+                                        </customData>
+                                        <VBox width="100%" alignItems="Center" justifyContent="End" height="162px" class="agingBarTrack">
+                                            <Text text="{viewModel>/agingChart/bar15to30/count}" class="agingBarValue" />
+                                            <VBox
+                                                width="48px"
+                                                height="{viewModel>/agingChart/bar15to30/height}"
+                                                class="agingBarFill agingBarOrange" />
+                                        </VBox>
+                                        <VBox alignItems="Center" class="agingBarLabelBox">
+                                            <Text text="15 - 30 days" class="agingBarCategoryText" />
+                                            <Text text="Posting - Deliv. 15-30h" class="agingBarSubText" />
+                                        </VBox>
+                                    </VBox>
+
+                                    <!-- Bar 4: >30 days -->
+                                    <VBox
+                                        id="agingBarGt30"
+                                        alignItems="Center"
+                                        justifyContent="Start"
+                                        class="agingBarColumn"
+                                        tooltip="Klik untuk filter: selisih PostingDate - DeliveryDate &gt; 30 hari">
+                                        <customData>
+                                            <core:CustomData key="agingKey" value="GT_30" />
+                                            <core:CustomData key="aging-active" value="{= ${viewModel>/selectedAging} === 'GT_30' ? 'true' : 'false' }" writeToDom="true" />
+                                            <core:CustomData key="aging-dimmed" value="{= !!${viewModel>/selectedAging} &amp;&amp; ${viewModel>/selectedAging} !== 'GT_30' ? 'true' : 'false' }" writeToDom="true" />
+                                        </customData>
+                                        <VBox width="100%" alignItems="Center" justifyContent="End" height="162px" class="agingBarTrack">
+                                            <Text text="{viewModel>/agingChart/barGt30/count}" class="agingBarValue" />
+                                            <VBox
+                                                width="48px"
+                                                height="{viewModel>/agingChart/barGt30/height}"
+                                                class="agingBarFill agingBarRed" />
+                                        </VBox>
+                                        <VBox alignItems="Center" class="agingBarLabelBox">
+                                            <Text text="&gt;30 days" class="agingBarCategoryText" />
+                                            <Text text="Posting - Deliv. &gt;30h" class="agingBarSubText" />
+                                        </VBox>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                    </Panel>
+                </HBox>
+
                 <!-- Horizontal Scroll Container for 25 Columns -->
                 <ScrollContainer
                     width="100%"

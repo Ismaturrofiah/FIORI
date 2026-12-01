@@ -52,6 +52,21 @@ sap.ui.define([
                 selectedStatus: "",
                 selectedCurrency: "",
                 selectedAging: "",
+                agingChartSummary: "Klik batang grafik untuk memfilter tabel",
+                agingActiveLabel: "",
+                agingChart: {
+                    maxTick: 4,
+                    midTick: 2,
+                    bar0to7: { count: 0, height: "0px" },
+                    bar8to14: { count: 0, height: "0px" },
+                    bar15to30: { count: 0, height: "0px" },
+                    barGt30: { count: 0, height: "0px" }
+                },
+                processChart: {
+                    totalPR: 0,
+                    svgHtml: "",
+                    items: []
+                },
                 selectedHighlight: "ALL", // ALL | PR_OPEN | PO_OPEN (KPI tile filter)
                 pageSize: "50", // Default: 50 items per screen
                 currentPage: 1,
@@ -66,6 +81,8 @@ sap.ui.define([
                 kpiTotal: 0,
                 kpiPROpen: 0,
                 kpiPOOpen: 0,
+                kpiGRPending: 0,
+                kpiInvoicePending: 0,
                 highlightTotalPR: 0,
                 highlightPeriodLabel: `Tahun Berjalan (${this._currentYear})`,
                 hasActiveFilter: true,
@@ -89,8 +106,37 @@ sap.ui.define([
             });
             this.getView().setModel(oTableModel, "tableModel");
 
+            // Attach click & keyboard delegates to the 4 PR to GR Aging bar columns
+            this._attachAgingBarHandlers();
+
             // Load data from OData model once initialized
             this._loadDataFromOData();
+        },
+
+        _attachAgingBarHandlers: function () {
+            ["agingBar0_7", "agingBar8_14", "agingBar15_30", "agingBarGt30"].forEach((sId) => {
+                const oCol = this.byId(sId);
+                if (oCol) {
+                    oCol.addEventDelegate({
+                        onAfterRendering: () => {
+                            const oDom = oCol.getDomRef();
+                            if (oDom) {
+                                oDom.setAttribute("role", "button");
+                                oDom.setAttribute("tabindex", "0");
+                            }
+                        },
+                        onclick: () => {
+                            this.onAgingBarPress(oCol);
+                        },
+                        onkeydown: (oKeyEvt) => {
+                            if (oKeyEvt.key === "Enter" || oKeyEvt.key === " ") {
+                                oKeyEvt.preventDefault();
+                                this.onAgingBarPress(oCol);
+                            }
+                        }
+                    });
+                }
+            });
         },
 
         _getViewModel: function () {
@@ -382,31 +428,45 @@ sap.ui.define([
         },
 
         /**
-         * PR Open: nomor Purchase Order masih kosong
+         * PR Open: kolom IsClosed tidak sama dengan 'X'
          */
         _isPROpen: function (item) {
-            return String(item.PurchaseOrder ?? "").trim() === "";
+            return String(item.IsClosed ?? "").trim().toUpperCase() !== "X";
         },
 
         /**
-         * PO Open: sudah ada nomor Purchase Order, tetapi nomor GR Document masih kosong
+         * PO Open: kolom IsDeliveryCompleted tidak sama dengan 'X'
          */
         _isPOOpen: function (item) {
-            return String(item.PurchaseOrder ?? "").trim() !== "" &&
-                String(item.GRDocument ?? "").trim() === "";
+            const rawVal = item.IsDeliveryCompleted !== undefined ? item.IsDeliveryCompleted : item.IsCompletelyDelivered;
+            return String(rawVal ?? "").trim().toUpperCase() !== "X";
         },
 
         /**
-         * Filter matcher: Highlight tile (ALL | PR_OPEN | PO_OPEN)
+         * GR Pending: kolom GRDocument masih kosong
+         */
+        _isGRPending: function (item) {
+            return String(item.GRDocument ?? "").trim() === "";
+        },
+
+        /**
+         * Invoice Pending: kolom PaymentStatus sama dengan 'Pending Invoice'
+         */
+        _isInvoicePending: function (item) {
+            return String(item.PaymentStatus ?? "").trim().toLowerCase() === "pending invoice";
+        },
+
+        /**
+         * Filter matcher: Highlight tile (ALL | PR_OPEN | PO_OPEN | GR_PENDING | INVOICE_PENDING)
          */
         _matchesHighlight: function (item, sHighlight) {
-            if (sHighlight === "PR_OPEN") {
-                return this._isPROpen(item);
-            }
-            if (sHighlight === "PO_OPEN") {
-                return this._isPOOpen(item);
-            }
-            return true;
+            const mMatchers = {
+                PR_OPEN: () => this._isPROpen(item),
+                PO_OPEN: () => this._isPOOpen(item),
+                GR_PENDING: () => this._isGRPending(item),
+                INVOICE_PENDING: () => this._isInvoicePending(item)
+            };
+            return mMatchers[sHighlight] ? mMatchers[sHighlight]() : true;
         },
 
         /**
@@ -414,12 +474,16 @@ sap.ui.define([
          * Counts are based on the filter bar result (before the highlight filter),
          * so the tile numbers stay stable while switching between highlights:
          * - Total PR Document: total filtered records (default: current year)
-         * - Highlight PR Open: PurchaseOrder kosong
-         * - Highlight PO Open: PurchaseOrder terisi dan GRDocument kosong
+         * - Highlight PR Open: IsClosed !== 'X'
+         * - Highlight PO Open: IsDeliveryCompleted !== 'X'
+         * - Highlight GR Pending: GRDocument kosong
+         * - Highlight Invoice Pending: PaymentStatus === 'Pending Invoice'
          */
         _updateHighlightMetrics: function (oViewModel, aFiltered, sYear, bHasCustomDateRange, bHasMultipleFilters) {
             let nPROpen = 0;
             let nPOOpen = 0;
+            let nGRPending = 0;
+            let nInvoicePending = 0;
 
             aFiltered.forEach((item) => {
                 if (this._isPROpen(item)) {
@@ -427,6 +491,12 @@ sap.ui.define([
                 }
                 if (this._isPOOpen(item)) {
                     nPOOpen++;
+                }
+                if (this._isGRPending(item)) {
+                    nGRPending++;
+                }
+                if (this._isInvoicePending(item)) {
+                    nInvoicePending++;
                 }
             });
 
@@ -436,9 +506,255 @@ sap.ui.define([
             oViewModel.setProperty("/kpiTotal", nTotalPR);
             oViewModel.setProperty("/kpiPROpen", nPROpen);
             oViewModel.setProperty("/kpiPOOpen", nPOOpen);
+            oViewModel.setProperty("/kpiGRPending", nGRPending);
+            oViewModel.setProperty("/kpiInvoicePending", nInvoicePending);
 
             oViewModel.setProperty("/highlightTotalPR", nTotalPR);
             oViewModel.setProperty("/highlightPeriodLabel", sPeriodLabel);
+        },
+
+        /**
+         * Computes day difference (valA - valB) normalized to calendar days
+         * @param {Date|string|null} valA minuend date
+         * @param {Date|string|null} valB subtrahend date
+         * @returns {number|null} whole-day difference or null if any date missing
+         */
+        _getDayDiff: function (valA, valB) {
+            const dA = this._getRecordDate(valA);
+            const dB = this._getRecordDate(valB);
+            if (!dA || !dB) {
+                return null;
+            }
+            const utcA = Date.UTC(dA.getFullYear(), dA.getMonth(), dA.getDate());
+            const utcB = Date.UTC(dB.getFullYear(), dB.getMonth(), dB.getDate());
+            return Math.round((utcA - utcB) / 86400000);
+        },
+
+        _getCreationDateValue: function (item) {
+            return item.CreationDate || item.creationdate || item.PurchaseReqnCreationDate;
+        },
+
+        /**
+         * Checks whether a record belongs to the requested PR to GR Aging bucket:
+         * - 0_7   : selisih CreationDate - PurgDocPriceDate <= 7 hari
+         * - 8_14  : selisih PostingDate - DeliveryDate 8 - 14 hari
+         * - 15_30 : selisih PostingDate - DeliveryDate 15 - 30 hari
+         * - GT_30 : selisih PostingDate - DeliveryDate > 30 hari
+         */
+        _matchesAgingBucket: function (item, sBucket) {
+            if (!sBucket) {
+                return true;
+            }
+            if (sBucket === "0_7") {
+                const nPriceDiff = this._getDayDiff(
+                    this._getCreationDateValue(item),
+                    item.PurgDocPriceDate || item.purgDocPriceDate
+                );
+                return nPriceDiff !== null && Math.abs(nPriceDiff) <= 7;
+            }
+            const nGrDiff = this._getDayDiff(
+                item.PostingDate || item.postingDate,
+                item.DeliveryDate || item.deliveryDate
+            );
+            if (nGrDiff === null) {
+                return false;
+            }
+            if (sBucket === "8_14") {
+                return nGrDiff >= 8 && nGrDiff <= 14;
+            }
+            if (sBucket === "15_30") {
+                return nGrDiff >= 15 && nGrDiff <= 30;
+            }
+            if (sBucket === "GT_30") {
+                return nGrDiff > 30;
+            }
+            return true;
+        },
+
+        _getAgingLabel: function (sBucket) {
+            const mLabels = {
+                "0_7": "0 - 7 days",
+                "8_14": "8 - 14 days",
+                "15_30": "15 - 30 days",
+                "GT_30": ">30 days"
+            };
+            return mLabels[sBucket] || "";
+        },
+
+        /**
+         * Updates the 4 vertical bars & Y-axis ticks for the PR to GR Aging chart
+         */
+        _updateAgingChart: function (oViewModel, aRecords, sSelectedAging) {
+            let n0to7 = 0;
+            let n8to14 = 0;
+            let n15to30 = 0;
+            let nGt30 = 0;
+
+            aRecords.forEach((item) => {
+                if (this._matchesAgingBucket(item, "0_7")) {
+                    n0to7++;
+                }
+                if (this._matchesAgingBucket(item, "8_14")) {
+                    n8to14++;
+                }
+                if (this._matchesAgingBucket(item, "15_30")) {
+                    n15to30++;
+                }
+                if (this._matchesAgingBucket(item, "GT_30")) {
+                    nGt30++;
+                }
+            });
+
+            const nMaxRaw = Math.max(n0to7, n8to14, n15to30, nGt30, 0);
+            let nMaxTick = 4;
+            if (nMaxRaw > 0) {
+                nMaxTick = nMaxRaw % 2 === 0 ? nMaxRaw : nMaxRaw + 1;
+            }
+            const fnHeight = (nCount) => (nCount > 0 ? `${Math.max(8, Math.round((nCount / nMaxTick) * 120))}px` : "0px");
+
+            oViewModel.setProperty("/agingChart", {
+                maxTick: nMaxTick,
+                midTick: Math.round(nMaxTick / 2),
+                bar0to7: { count: n0to7, height: fnHeight(n0to7) },
+                bar8to14: { count: n8to14, height: fnHeight(n8to14) },
+                bar15to30: { count: n15to30, height: fnHeight(n15to30) },
+                barGt30: { count: nGt30, height: fnHeight(nGt30) }
+            });
+
+            const nTotalCategorized = n0to7 + n8to14 + n15to30 + nGt30;
+            const mShortLabels = {
+                "0_7": "0 - 7 days",
+                "8_14": "8 - 14 days",
+                "15_30": "15 - 30 days",
+                "GT_30": ">30 days"
+            };
+            oViewModel.setProperty("/agingChartSummary", `${nTotalCategorized} Dokumen`);
+            oViewModel.setProperty("/agingActiveLabel", sSelectedAging ? `Filter: ${mShortLabels[sSelectedAging] || sSelectedAging}` : "");
+        },
+
+        /**
+         * Classifies a record into one of the 5 Process Status Overview categories:
+         * - PR Only: PurchaseOrder empty
+         * - PO Created: PurchaseOrder filled, GRDocument empty
+         * - GR Posted: GRDocument filled, IRDocument empty
+         * - Invoiced Posted: IRDocument filled, PurchaseOrderAmount empty / 0
+         * - Paid: PurchaseOrderAmount > 0 (paid)
+         */
+        _classifyProcessStatus: function (item) {
+            const hasPO = String(item.PurchaseOrder ?? "").trim() !== "";
+            const hasGR = String(item.GRDocument ?? "").trim() !== "";
+            const hasIR = String(item.IRDocument ?? "").trim() !== "";
+            const rawAmount = item.PurchaseOrderAmount;
+            const hasPaidAmount = rawAmount !== null &&
+                rawAmount !== undefined &&
+                String(rawAmount).trim() !== "" &&
+                Number(rawAmount) > 0;
+
+            if (!hasPO) {
+                return "PR_ONLY";
+            }
+            if (!hasGR) {
+                return "PO_CREATED";
+            }
+            if (!hasIR) {
+                return "GR_POSTED";
+            }
+            if (!hasPaidAmount) {
+                return "INVOICED_POSTED";
+            }
+            return "PAID";
+        },
+
+        /**
+         * Builds the Donut SVG markup with hollow center showing total PR
+         */
+        _buildProcessDonutSvg: function (aCategories, nTotal) {
+            const nRadius = 64;
+            const nCirc = 2 * Math.PI * nRadius;
+            let sCircles = "";
+
+            if (nTotal <= 0) {
+                sCircles = `<circle cx="90" cy="90" r="${nRadius}" fill="transparent" class="donutEmptyRing" stroke-width="28"></circle>`;
+            } else {
+                const nNonZeroCount = aCategories.filter((cat) => cat.count > 0).length;
+                let nOffset = 0;
+                aCategories.forEach((cat) => {
+                    if (cat.count <= 0) {
+                        return;
+                    }
+                    const nDash = (cat.count / nTotal) * nCirc;
+                    const nGap = nNonZeroCount > 1 && nDash > 3 ? 1.5 : 0;
+                    const nVisible = Math.max(0.5, nDash - nGap);
+                    sCircles += [
+                        `<circle cx="90" cy="90" r="${nRadius}" fill="transparent"`,
+                        `stroke="${cat.color}" stroke-width="28"`,
+                        `stroke-dasharray="${nVisible.toFixed(2)} ${nCirc.toFixed(2)}"`,
+                        `stroke-dashoffset="${(-nOffset).toFixed(2)}"`,
+                        "transform=\"rotate(-90 90 90)\">",
+                        `<title>${cat.label}: ${cat.count} PR (${cat.percentText})</title></circle>`
+                    ].join(" ");
+                    nOffset += nDash;
+                });
+            }
+
+            return [
+                "<div class=\"processDonutWrap\">",
+                "<svg class=\"processDonutSvgEl\" viewBox=\"0 0 180 180\" role=\"img\" aria-label=\"Process Status Overview\">",
+                sCircles,
+                "<circle cx=\"90\" cy=\"90\" r=\"48\" class=\"donutCenterHole\"></circle>",
+                `<text x="90" y="86" text-anchor="middle" class="donutCenterCount">${nTotal}</text>`,
+                "<text x=\"90\" y=\"106\" text-anchor=\"middle\" class=\"donutCenterLabel\">Total PR</text>",
+                "</svg></div>"
+            ].join("");
+        },
+
+        /**
+         * Updates Process Status Overview donut chart & right-side legend percentages
+         */
+        _updateProcessStatusChart: function (oViewModel, aRecords) {
+            const mCounts = {
+                PR_ONLY: 0,
+                PO_CREATED: 0,
+                GR_POSTED: 0,
+                INVOICED_POSTED: 0,
+                PAID: 0
+            };
+
+            aRecords.forEach((item) => {
+                const sKey = this._classifyProcessStatus(item);
+                mCounts[sKey]++;
+            });
+
+            const nTotal = aRecords.length;
+            const aSpecs = [
+                { key: "PR_ONLY", label: "PR only", color: "#6a6d70", state: "None" },
+                { key: "PO_CREATED", label: "PO created", color: "#0a6ed1", state: "Information" },
+                { key: "GR_POSTED", label: "GR posted", color: "#00838f", state: "Information" },
+                { key: "INVOICED_POSTED", label: "Invoiced posted", color: "#e9730c", state: "Warning" },
+                { key: "PAID", label: "Paid", color: "#2b7c2b", state: "Success" }
+            ];
+
+            const aCategories = aSpecs.map((spec) => {
+                const nCount = mCounts[spec.key];
+                const fPct = nTotal > 0 ? (nCount / nTotal) * 100 : 0;
+                const sPct = `${fPct.toFixed(1)}%`;
+                return {
+                    key: spec.key,
+                    label: spec.label,
+                    color: spec.color,
+                    state: spec.state,
+                    count: nCount,
+                    countText: `${nCount} PR`,
+                    percentText: sPct,
+                    dotHtml: `<span class="processLegendDot" style="background-color:${spec.color};"></span>`
+                };
+            });
+
+            oViewModel.setProperty("/processChart", {
+                totalPR: nTotal,
+                svgHtml: this._buildProcessDonutSvg(aCategories, nTotal),
+                items: aCategories
+            });
         },
 
         /**
@@ -494,15 +810,34 @@ sap.ui.define([
                 aActiveFilterTexts.length > 1
             );
 
+            // Update Process Status Overview donut chart based on filter bar result
+            this._updateProcessStatusChart(oViewModel, aBaseRecords);
+
             // Apply the selected highlight tile (PR Open / PO Open) on top of the filter bar result
             const sHighlight = String(oViewModel.getProperty("/selectedHighlight") || "ALL");
-            this._filteredRecords = aBaseRecords.filter((item) => this._matchesHighlight(item, sHighlight));
+            const aHighlightRecords = aBaseRecords.filter((item) => this._matchesHighlight(item, sHighlight));
+
+            // Update PR to GR Aging chart counts based on active filter bar + highlight selection
+            const sSelectedAging = String(oViewModel.getProperty("/selectedAging") || "");
+            this._updateAgingChart(oViewModel, aHighlightRecords, sSelectedAging);
+
+            // Apply selected aging bar filter
+            this._filteredRecords = sSelectedAging
+                ? aHighlightRecords.filter((item) => this._matchesAgingBucket(item, sSelectedAging))
+                : aHighlightRecords;
             oViewModel.setProperty("/totalCount", this._filteredRecords.length);
 
-            if (sHighlight === "PR_OPEN") {
-                aActiveFilterTexts.push("Highlight: PR Open (PO kosong)");
-            } else if (sHighlight === "PO_OPEN") {
-                aActiveFilterTexts.push("Highlight: PO Open (GR kosong)");
+            const mHighlightTexts = {
+                PR_OPEN: "Highlight: PR Open (IsClosed <> 'X')",
+                PO_OPEN: "Highlight: PO Open (IsDeliveryCompleted <> 'X')",
+                GR_PENDING: "Highlight: GR Pending (GR Document kosong)",
+                INVOICE_PENDING: "Highlight: Invoice Pending (PaymentStatus = Pending Invoice)"
+            };
+            if (mHighlightTexts[sHighlight]) {
+                aActiveFilterTexts.push(mHighlightTexts[sHighlight]);
+            }
+            if (sSelectedAging) {
+                aActiveFilterTexts.push(`PR to GR Aging: ${this._getAgingLabel(sSelectedAging)}`);
             }
 
             const bHasActiveFilter = aActiveFilterTexts.length > 0;
@@ -595,6 +930,7 @@ sap.ui.define([
                 oViewModel.setProperty("/selectedMaterial", "");
                 oViewModel.setProperty("/selectedStatus", "");
                 oViewModel.setProperty("/selectedCurrency", "");
+                oViewModel.setProperty("/selectedAging", "");
                 oViewModel.setProperty("/selectedHighlight", "ALL");
             }
 
@@ -714,13 +1050,57 @@ sap.ui.define([
             this._applyFiltersAndPagination();
 
             const nCount = this._filteredRecords.length;
-            if (sKey === "PR_OPEN") {
-                MessageToast.show(`Menampilkan ${nCount} PR Open (nomor PO masih kosong).`);
-            } else if (sKey === "PO_OPEN") {
-                MessageToast.show(`Menampilkan ${nCount} PO Open (nomor GR Document masih kosong).`);
-            } else {
-                MessageToast.show(`Menampilkan semua ${nCount} PR Document.`);
+            const mMessages = {
+                PR_OPEN: `Menampilkan ${nCount} PR Open (IsClosed != 'X').`,
+                PO_OPEN: `Menampilkan ${nCount} PO Open (IsDeliveryCompleted != 'X').`,
+                GR_PENDING: `Menampilkan ${nCount} GR Pending (GR Document kosong).`,
+                INVOICE_PENDING: `Menampilkan ${nCount} Invoice Pending (PaymentStatus = Pending Invoice).`
+            };
+            MessageToast.show(mMessages[sKey] || `Menampilkan semua ${nCount} PR Document.`);
+        },
+
+        /**
+         * PR to GR Aging bar press: toggles the aging bucket filter on the table.
+         */
+        onAgingBarPress: function (oBarControl) {
+            if (!oBarControl || typeof oBarControl.getCustomData !== "function") {
+                return;
             }
+            const oAgingData = oBarControl.getCustomData().find((cd) => cd.getKey() === "agingKey");
+            const sClickedKey = oAgingData ? String(oAgingData.getValue()) : "";
+            if (!sClickedKey) {
+                return;
+            }
+
+            const oViewModel = this._getViewModel();
+            if (!oViewModel) {
+                return;
+            }
+
+            const sCurrent = String(oViewModel.getProperty("/selectedAging") || "");
+            const sNext = sCurrent === sClickedKey ? "" : sClickedKey;
+            oViewModel.setProperty("/selectedAging", sNext);
+            this._applyFiltersAndPagination();
+
+            const nCount = this._filteredRecords.length;
+            if (sNext) {
+                MessageToast.show(`Filter PR to GR Aging: ${this._getAgingLabel(sNext)} (${nCount} data).`);
+            } else {
+                MessageToast.show(`Filter PR to GR Aging dihapus (${nCount} data ditampilkan).`);
+            }
+        },
+
+        /**
+         * Clears the active PR to GR Aging chart filter
+         */
+        onClearAgingFilter: function () {
+            const oViewModel = this._getViewModel();
+            if (!oViewModel || !oViewModel.getProperty("/selectedAging")) {
+                return;
+            }
+            oViewModel.setProperty("/selectedAging", "");
+            this._applyFiltersAndPagination();
+            MessageToast.show(`Filter PR to GR Aging dihapus (${this._filteredRecords.length} data).`);
         },
 
         /**
