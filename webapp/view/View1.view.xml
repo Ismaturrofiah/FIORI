@@ -234,7 +234,6 @@
                             width="100%"
                             class="kpiTile kpiTileCritical"
                             header="{i18n>kpiPROpen}"
-                            subheader="{i18n>kpiPROpenSub}"
                             press=".onKpiTilePress"
                             headerImage="sap-icon://document">
                             <TileContent unit="Dokumen">
@@ -254,7 +253,6 @@
                             width="100%"
                             class="kpiTile kpiTileCritical"
                             header="{i18n>kpiPOOpen}"
-                            subheader="{i18n>kpiPOOpenSub}"
                             press=".onKpiTilePress"
                             headerImage="sap-icon://cart">
                             <TileContent unit="Dokumen">
@@ -274,7 +272,6 @@
                             width="100%"
                             class="kpiTile kpiTileWarning"
                             header="{i18n>kpiGRPending}"
-                            subheader="{i18n>kpiGRPendingSub}"
                             press=".onKpiTilePress"
                             headerImage="sap-icon://shipping-status">
                             <TileContent unit="Dokumen">
@@ -294,7 +291,6 @@
                             width="100%"
                             class="kpiTile kpiTileError"
                             header="{i18n>kpiInvoicePending}"
-                            subheader="{i18n>kpiInvoicePendingSub}"
                             press=".onKpiTilePress"
                             headerImage="sap-icon://receipt">
                             <TileContent unit="Dokumen">
@@ -446,7 +442,6 @@
                                         </VBox>
                                         <VBox alignItems="Center" class="agingBarLabelBox">
                                             <Text text="0 - 7 days" class="agingBarCategoryText" />
-                                            <Text text="Creation - Price ≤7h" class="agingBarSubText" />
                                         </VBox>
                                     </VBox>
 
@@ -471,7 +466,6 @@
                                         </VBox>
                                         <VBox alignItems="Center" class="agingBarLabelBox">
                                             <Text text="8 - 14 days" class="agingBarCategoryText" />
-                                            <Text text="Posting - Deliv. 8-14h" class="agingBarSubText" />
                                         </VBox>
                                     </VBox>
 
@@ -496,7 +490,6 @@
                                         </VBox>
                                         <VBox alignItems="Center" class="agingBarLabelBox">
                                             <Text text="15 - 30 days" class="agingBarCategoryText" />
-                                            <Text text="Posting - Deliv. 15-30h" class="agingBarSubText" />
                                         </VBox>
                                     </VBox>
 
@@ -521,7 +514,6 @@
                                         </VBox>
                                         <VBox alignItems="Center" class="agingBarLabelBox">
                                             <Text text="&gt;30 days" class="agingBarCategoryText" />
-                                            <Text text="Posting - Deliv. &gt;30h" class="agingBarSubText" />
                                         </VBox>
                                     </VBox>
                                 </HBox>
