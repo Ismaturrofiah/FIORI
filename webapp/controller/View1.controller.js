@@ -156,7 +156,8 @@ sap.ui.define([
             const fnRead = () => {
                 oModel.read("/Z_PRtoPayment", {
                     success: (oData) => {
-                        this._allRecords = (oData && oData.results) || [];
+                        const aRaw = (oData && oData.results) || [];
+                        this._allRecords = aRaw.map((item) => this._normalizeRecord(item));
                         if (oOwner) {
                             oOwner.setModel(new JSONModel(this._allRecords), "allPRRecords");
                         }
@@ -170,6 +171,26 @@ sap.ui.define([
             };
 
             oModel.metadataLoaded().then(fnRead).catch(fnRead);
+        },
+
+        /**
+         * Normalizes CDS record fields (e.g. PaymentStatus casing/alias variants)
+         */
+        _normalizeRecord: function (item) {
+            if (!item || typeof item !== "object") {
+                return item;
+            }
+            let rawStatus = item.PaymentStatus;
+            if (rawStatus === undefined || rawStatus === null || String(rawStatus).trim() === "") {
+                rawStatus = item.payment_status ?? item.paymentStatus ?? item.PAYMENT_STATUS;
+                if (rawStatus === undefined || rawStatus === null) {
+                    const sKey = Object.keys(item).find((k) => k.replace(/_/g, "").toLowerCase() === "paymentstatus");
+                    rawStatus = sKey ? item[sKey] : "";
+                }
+            }
+            return Object.assign({}, item, {
+                PaymentStatus: rawStatus !== undefined && rawStatus !== null ? String(rawStatus).trim() : ""
+            });
         },
 
         /**

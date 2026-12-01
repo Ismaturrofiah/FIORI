@@ -17,7 +17,7 @@ sap.ui.define([
             if (!status) {
                 return ValueState.None;
             }
-            var s = status.toUpperCase().trim();
+            var s = String(status).toUpperCase().trim();
             if (s.includes("PAID") || s === "LUNAS") {
                 return ValueState.Success;
             }
@@ -42,7 +42,7 @@ sap.ui.define([
             if (!status) {
                 return "sap-icon://hint";
             }
-            var s = status.toUpperCase().trim();
+            var s = String(status).toUpperCase().trim();
             if (s.includes("PAID")) {
                 return "sap-icon://sys-enter-2";
             }

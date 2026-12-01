@@ -698,8 +698,8 @@
                             </Column>
 
                             <!-- 24. PaymentStatus -->
-                            <Column width="140px" hAlign="Center">
-                                <Text text="{i18n>colStatus}" tooltip="Payment Status" />
+                            <Column width="155px" hAlign="Center">
+                                <Text text="{i18n>colStatus}" tooltip="Payment Status (CDS: PaymentStatus)" />
                             </Column>
 
                             <!-- 25. DayOpen -->
@@ -823,7 +823,7 @@
 
                                     <!-- 24. PaymentStatus -->
                                     <ObjectStatus
-                                        text="{tableModel>PaymentStatus}"
+                                        text="{= ${tableModel>PaymentStatus} ? ${tableModel>PaymentStatus} : '-' }"
                                         state="{
                                             path: 'tableModel>PaymentStatus',
                                             formatter: '.formatter.statusState'
