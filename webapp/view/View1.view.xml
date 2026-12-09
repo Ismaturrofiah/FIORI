@@ -765,10 +765,10 @@
 
                                     <!-- 12. PurchaseOrder -->
                                     <Link
-                                        text="{= ${tableModel>PurchaseOrder} ? ${tableModel>PurchaseOrder} : '-' }"
-                                        enabled="{= !!${tableModel>PurchaseOrder} &amp;&amp; ${tableModel>PurchaseOrder} !== '-' }"
+                                        text="{= ${tableModel>PONumber} ? ${tableModel>PONumber} : '-' }"
+                                        enabled="{= !!${tableModel>PONumber} &amp;&amp; ${tableModel>PONumber} !== '-' }"
                                         press=".onPressPO"
-                                        tooltip="{= ${tableModel>PurchaseOrder} ? ('Lihat daftar PO untuk PR ' + ${tableModel>PurchaseRequisition} + ' Item ' + ${tableModel>PurchaseRequisitionItem}) : '' }" />
+                                        tooltip="{= ${tableModel>PONumber} ? ('Lihat daftar PO untuk PR ' + ${tableModel>PurchaseRequisition} + ' Item ' + ${tableModel>PurchaseRequisitionItem}) : '' }" />
 
                                     <!-- 13. POQuantity -->
                                     <Text text="{
@@ -777,7 +777,7 @@
                                     }" />
 
                                     <!-- 14. POUnit -->
-                                    <Text text="{= ${tableModel>PurchaseOrder} ? ${tableModel>POUnit} : '-' }" />
+                                    <Text text="{= ${tableModel>PONumber} ? ${tableModel>POUnit} : '-' }" />
 
                                     <!-- 15. NetAmount -->
                                     <ObjectNumber
