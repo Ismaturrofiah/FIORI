@@ -35,6 +35,8 @@ sap.ui.define([
         onInit: function () {
             this._pViewSettingsDialog = null;
             this._pPODialog = null;
+            this._pGRDialog = null;
+            this._pIRDialog = null;
             this._allRecords = [];
             this._filteredRecords = [];
             this._currentYear = new Date().getFullYear();
@@ -1161,6 +1163,53 @@ sap.ui.define([
         },
 
         /**
+         * Matches document or item numbers ignoring leading zeros
+         */
+        _matchesDocRef: function (valA, valB) {
+            const a = String(valA || "").trim();
+            const b = String(valB || "").trim();
+            return a !== "" && (a === b || a.replace(/^0+/, "") === b.replace(/^0+/, ""));
+        },
+
+        /**
+         * Sets modal JSONModel data and opens the cached XML fragment dialog
+         */
+        _openModalDialog: function (sCacheProp, sFragmentName, sModelName, oData) {
+            let oModel = this.getView().getModel(sModelName);
+            if (!oModel) {
+                oModel = new JSONModel();
+                this.getView().setModel(oModel, sModelName);
+            }
+            oModel.setData(oData);
+
+            if (!this[sCacheProp]) {
+                this[sCacheProp] = Fragment.load({
+                    id: this.getView().getId(),
+                    name: sFragmentName,
+                    controller: this
+                }).then((oDialog) => {
+                    this.getView().addDependent(oDialog);
+                    return oDialog;
+                });
+            }
+
+            this[sCacheProp].then((oDialog) => {
+                oDialog.open();
+            });
+        },
+
+        /**
+         * Closes a cached modal dialog by property name
+         */
+        _closeModalDialog: function (sCacheProp) {
+            if (this[sCacheProp]) {
+                this[sCacheProp].then((oDialog) => {
+                    oDialog.close();
+                });
+            }
+        },
+
+        /**
          * Opens PO List Modal Dialog for the selected PR and Line Item
          */
         onPressPO: function (oEvent) {
@@ -1180,11 +1229,9 @@ sap.ui.define([
             }
 
             // Find all matching records for this PR and Line Item
-            let aRelatedPOs = (this._allRecords || []).filter(function (item) {
-                const prMatch = String(item.PurchaseRequisition || "").trim() === sPR ||
-                    String(item.PurchaseRequisition || "").trim().replace(/^0+/, "") === sPR.replace(/^0+/, "");
-                const posMatch = String(item.PurchaseRequisitionItem || "").trim() === sItem ||
-                    String(item.PurchaseRequisitionItem || "").trim().replace(/^0+/, "") === sItem.replace(/^0+/, "");
+            let aRelatedPOs = (this._allRecords || []).filter((item) => {
+                const prMatch = this._matchesDocRef(item.PurchaseRequisition, sPR);
+                const posMatch = this._matchesDocRef(item.PurchaseRequisitionItem, sItem);
                 const hasPO = item.PurchaseOrder && String(item.PurchaseOrder).trim() !== "" && item.PurchaseOrder !== "-";
                 return prMatch && posMatch && hasPO;
             });
@@ -1194,13 +1241,7 @@ sap.ui.define([
                 aRelatedPOs = [oRowData];
             }
 
-            let oPOModel = this.getView().getModel("poModel");
-            if (!oPOModel) {
-                oPOModel = new JSONModel();
-                this.getView().setModel(oPOModel, "poModel");
-            }
-
-            oPOModel.setData({
+            this._openModalDialog("_pPODialog", "prpayment.projectprpayment.view.PODialog", "poModel", {
                 prNumber: sPR,
                 prItem: sItem,
                 material: oRowData.Material || "-",
@@ -1210,32 +1251,118 @@ sap.ui.define([
                 poCount: aRelatedPOs.length,
                 poList: aRelatedPOs
             });
-
-            if (!this._pPODialog) {
-                this._pPODialog = Fragment.load({
-                    id: this.getView().getId(),
-                    name: "prpayment.projectprpayment.view.PODialog",
-                    controller: this
-                }).then((oDialog) => {
-                    this.getView().addDependent(oDialog);
-                    return oDialog;
-                });
-            }
-
-            this._pPODialog.then((oDialog) => {
-                oDialog.open();
-            });
         },
 
         /**
          * Closes PO List Modal Dialog
          */
         onClosePODialog: function () {
-            if (this._pPODialog) {
-                this._pPODialog.then((oDialog) => {
-                    oDialog.close();
-                });
+            this._closeModalDialog("_pPODialog");
+        },
+
+        /**
+         * Opens GR List Modal Dialog referencing PO Number and Item displayed on the row
+         */
+        onPressGR: function (oEvent) {
+            const oContext = this._getBindingContextFromEvent(oEvent);
+            if (!oContext || typeof oContext.getObject !== "function") {
+                MessageToast.show("Gagal membaca data baris.");
+                return;
             }
+
+            const oRowData = oContext.getObject();
+            const sPO = String(oRowData.PurchaseOrder || "").trim();
+            const sItem = String(oRowData.PurchaseOrderItem || oRowData.PurchaseRequisitionItem || "").trim();
+
+            if (!sPO || sPO === "-") {
+                MessageToast.show("Nomor Purchase Order referensi tidak ditemukan.");
+                return;
+            }
+
+            let aRelatedGRs = (this._allRecords || []).filter((item) => {
+                const poMatch = this._matchesDocRef(item.PurchaseOrder, sPO);
+                const itemRef = item.PurchaseOrderItem || item.PurchaseRequisitionItem;
+                const posMatch = !sItem || this._matchesDocRef(itemRef, sItem);
+                const hasGR = item.GRDocument && String(item.GRDocument).trim() !== "" && item.GRDocument !== "-";
+                return poMatch && posMatch && hasGR;
+            });
+
+            if (aRelatedGRs.length === 0 && oRowData.GRDocument && oRowData.GRDocument !== "-") {
+                aRelatedGRs = [oRowData];
+            }
+
+            this._openModalDialog("_pGRDialog", "prpayment.projectprpayment.view.GRDialog", "grModel", {
+                poNumber: sPO,
+                itemNumber: sItem || "-",
+                prNumber: oRowData.PurchaseRequisition || "-",
+                material: oRowData.Material || "-",
+                materialText: oRowData.PurchaseRequisitionItemText || "-",
+                plant: oRowData.Plant || "-",
+                purchasingGroup: oRowData.PurchasingGroup || "-",
+                grCount: aRelatedGRs.length,
+                grList: aRelatedGRs
+            });
+        },
+
+        /**
+         * Closes GR List Modal Dialog
+         */
+        onCloseGRDialog: function () {
+            this._closeModalDialog("_pGRDialog");
+        },
+
+        /**
+         * Opens IR / GR List Modal Dialog referencing GR Document and Item displayed on the row
+         */
+        onPressIR: function (oEvent) {
+            const oContext = this._getBindingContextFromEvent(oEvent);
+            if (!oContext || typeof oContext.getObject !== "function") {
+                MessageToast.show("Gagal membaca data baris.");
+                return;
+            }
+
+            const oRowData = oContext.getObject();
+            const sGR = String(oRowData.GRDocument || "").trim();
+            const sItem = String(
+                oRowData.GRDocumentItem || oRowData.MaterialDocumentItem || oRowData.PurchaseRequisitionItem || ""
+            ).trim();
+
+            if (!sGR || sGR === "-") {
+                MessageToast.show("Nomor GR Document referensi tidak ditemukan.");
+                return;
+            }
+
+            let aRelatedIRs = (this._allRecords || []).filter((item) => {
+                const grMatch = this._matchesDocRef(item.GRDocument, sGR);
+                const itemRef = item.GRDocumentItem || item.MaterialDocumentItem || item.PurchaseRequisitionItem;
+                const posMatch = !sItem || this._matchesDocRef(itemRef, sItem);
+                const hasGR = item.GRDocument && String(item.GRDocument).trim() !== "" && item.GRDocument !== "-";
+                return grMatch && posMatch && hasGR;
+            });
+
+            if (aRelatedIRs.length === 0 && oRowData.GRDocument && oRowData.GRDocument !== "-") {
+                aRelatedIRs = [oRowData];
+            }
+
+            this._openModalDialog("_pIRDialog", "prpayment.projectprpayment.view.IRDialog", "irModel", {
+                grNumber: sGR,
+                itemNumber: sItem || "-",
+                poNumber: oRowData.PurchaseOrder || "-",
+                prNumber: oRowData.PurchaseRequisition || "-",
+                material: oRowData.Material || "-",
+                materialText: oRowData.PurchaseRequisitionItemText || "-",
+                plant: oRowData.Plant || "-",
+                purchasingGroup: oRowData.PurchasingGroup || "-",
+                irCount: aRelatedIRs.length,
+                irList: aRelatedIRs
+            });
+        },
+
+        /**
+         * Closes IR List Modal Dialog
+         */
+        onCloseIRDialog: function () {
+            this._closeModalDialog("_pIRDialog");
         },
 
         /**

@@ -791,7 +791,11 @@
                                     <Text text="{= ${tableModel>PurchaseOrder} ? ${tableModel>DocumentCurrency} : '-' }" />
 
                                     <!-- 17. GRDocument -->
-                                    <Text text="{= ${tableModel>GRDocument} ? ${tableModel>GRDocument} : '-' }" />
+                                    <Link
+                                        text="{= ${tableModel>GRDocument} ? ${tableModel>GRDocument} : '-' }"
+                                        enabled="{= !!${tableModel>GRDocument} &amp;&amp; ${tableModel>GRDocument} !== '-' }"
+                                        press=".onPressGR"
+                                        tooltip="{= ${tableModel>GRDocument} ? ('Lihat daftar GR untuk PO ' + ${tableModel>PurchaseOrder} + ' Item ' + ${tableModel>PurchaseRequisitionItem}) : '' }" />
 
                                     <!-- 18. GRQuantity -->
                                     <Text text="{
@@ -803,7 +807,11 @@
                                     <Text text="{= ${tableModel>GRDocument} ? ${tableModel>GRUnit} : '-' }" />
 
                                     <!-- 20. IRDocument -->
-                                    <Text text="{= ${tableModel>IRDocument} ? ${tableModel>IRDocument} : '-' }" />
+                                    <Link
+                                        text="{= ${tableModel>IRDocument} ? ${tableModel>IRDocument} : '-' }"
+                                        enabled="{= !!${tableModel>IRDocument} &amp;&amp; ${tableModel>IRDocument} !== '-' }"
+                                        press=".onPressIR"
+                                        tooltip="{= ${tableModel>IRDocument} ? ('Lihat daftar GR untuk Dokumen GR ' + ${tableModel>GRDocument} + ' Item ' + ${tableModel>PurchaseRequisitionItem}) : '' }" />
 
                                     <!-- 21. PurchaseOrderAmount -->
                                     <ObjectNumber

@@ -1,0 +1,175 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+    <Dialog
+        id="grDialog"
+        title="Daftar Goods Receipt (GR)"
+        icon="sap-icon://shipping-status"
+        contentWidth="900px"
+        contentHeight="auto"
+        resizable="true"
+        draggable="true"
+        class="sapUiContentPadding">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <core:Icon src="sap-icon://shipping-status" color="#2b7c2b" class="sapUiTinyMarginBegin" />
+                    <Title text="Daftar Goods Receipt (GR) - PO {grModel>/poNumber} (Item {grModel>/itemNumber})" level="H4" />
+                </contentLeft>
+                <contentRight>
+                    <Button
+                        icon="sap-icon://decline"
+                        type="Transparent"
+                        tooltip="Tutup"
+                        press=".onCloseGRDialog" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <VBox class="sapUiNoContentPadding">
+                <!-- Info Header Referensi PO & Item Terkait -->
+                <Panel expandable="false" class="sapUiNoContentPadding sapUiTinyMarginBottom">
+                    <headerToolbar>
+                        <OverflowToolbar height="2.5rem">
+                            <core:Icon src="sap-icon://cart" color="#0a6ed1" />
+                            <Title text="Referensi Purchase Order &amp; Item" level="H5" />
+                            <ToolbarSpacer />
+                            <ObjectStatus
+                                text="{= ${grModel>/grCount} + ' Dokumen GR Ditemukan' }"
+                                state="{= ${grModel>/grCount} > 0 ? 'Success' : 'Warning' }" />
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <form:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1"
+                        class="sapUiTinyMarginTopBottom">
+                        <form:content>
+                            <core:Title text="Referensi Dokumen PO" />
+                            <Label text="Nomor PO" />
+                            <Text text="{grModel>/poNumber}" />
+
+                            <Label text="Item" />
+                            <Text text="{grModel>/itemNumber}" />
+
+                            <Label text="Nomor PR" />
+                            <Text text="{grModel>/prNumber}" />
+
+                            <core:Title text="Informasi Material" />
+                            <Label text="Kode Material" />
+                            <Text text="{grModel>/material}" />
+
+                            <Label text="Deskripsi Material" />
+                            <Text text="{grModel>/materialText}" />
+
+                            <Label text="Plant / Purchasing Group" />
+                            <Text text="{grModel>/plant} / {grModel>/purchasingGroup}" />
+                        </form:content>
+                    </form:SimpleForm>
+                </Panel>
+
+                <!-- Daftar Tabel GR Document -->
+                <Table
+                    id="grListTable"
+                    items="{grModel>/grList}"
+                    noDataText="Tidak ada dokumen Goods Receipt (GR) untuk PO dan Item ini"
+                    class="sapUiTinyMarginTop">
+                    <headerToolbar>
+                        <OverflowToolbar height="2.5rem">
+                            <Title text="Daftar Dokumen GR ({grModel>/grCount})" level="H5" />
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <columns>
+                        <!-- 1. Dokumen GR -->
+                        <Column width="150px">
+                            <Text text="Dokumen GR" />
+                        </Column>
+                        <!-- 2. Kuantitas GR -->
+                        <Column width="110px" hAlign="End">
+                            <Text text="Kuantitas GR" />
+                        </Column>
+                        <!-- 3. Satuan -->
+                        <Column width="75px" hAlign="Center">
+                            <Text text="Satuan" />
+                        </Column>
+                        <!-- 4. Nomor PO -->
+                        <Column width="130px" hAlign="Center">
+                            <Text text="Nomor PO" />
+                        </Column>
+                        <!-- 5. Dokumen IR -->
+                        <Column width="130px" hAlign="Center">
+                            <Text text="Dokumen IR" />
+                        </Column>
+                        <!-- 6. Tanggal Posting -->
+                        <Column width="115px" hAlign="Center">
+                            <Text text="Tanggal Posting" />
+                        </Column>
+                        <!-- 7. Status Pembayaran -->
+                        <Column width="145px" hAlign="Center">
+                            <Text text="Status Pembayaran" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <!-- 1. Dokumen GR -->
+                                <ObjectIdentifier
+                                    title="{grModel>GRDocument}"
+                                    text="{= 'PR: ' + ${grModel>PurchaseRequisition} + ' / ' + ${grModel>PurchaseRequisitionItem} }" />
+
+                                <!-- 2. Kuantitas GR -->
+                                <Text text="{
+                                    path: 'grModel>GRQuantity',
+                                    formatter: '.formatter.formatQuantity'
+                                }" />
+
+                                <!-- 3. Satuan -->
+                                <Text text="{= ${grModel>GRUnit} ? ${grModel>GRUnit} : '-' }" />
+
+                                <!-- 4. Nomor PO -->
+                                <Text text="{= ${grModel>PurchaseOrder} ? ${grModel>PurchaseOrder} : '-' }" />
+
+                                <!-- 5. Dokumen IR -->
+                                <Text text="{= ${grModel>IRDocument} ? ${grModel>IRDocument} : '-' }" />
+
+                                <!-- 6. Tanggal Posting -->
+                                <Text text="{
+                                    path: 'grModel>PostingDate',
+                                    formatter: '.formatter.formatDate'
+                                }" />
+
+                                <!-- 7. Status Pembayaran -->
+                                <ObjectStatus
+                                    text="{= ${grModel>PaymentStatus} ? ${grModel>PaymentStatus} : '-' }"
+                                    state="{
+                                        path: 'grModel>PaymentStatus',
+                                        formatter: '.formatter.statusState'
+                                    }"
+                                    icon="{
+                                        path: 'grModel>PaymentStatus',
+                                        formatter: '.formatter.statusIcon'
+                                    }" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+
+        <buttons>
+            <Button
+                text="Tutup"
+                icon="sap-icon://decline"
+                type="Emphasized"
+                press=".onCloseGRDialog" />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>
